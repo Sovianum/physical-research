@@ -1,0 +1,45 @@
+name: TESS Detrending Recovery
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "tess-detrending-recovery/**"
+      - ".github/workflows/tess-detrending-recovery.yml"
+  push:
+    branches: [master]
+    paths:
+      - "tess-detrending-recovery/**"
+      - ".github/workflows/tess-detrending-recovery.yml"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        working-directory: tess-detrending-recovery
+        run: uv sync --all-groups --locked
+
+      - name: Run no-op entrypoint
+        working-directory: tess-detrending-recovery
+        run: uv run python -m tess_detrending_recovery
+
+      - name: Import dependencies
+        working-directory: tess-detrending-recovery
+        run: uv run python -c "import numpy, scipy, matplotlib, lightkurve, astropy, batman, wotan"
