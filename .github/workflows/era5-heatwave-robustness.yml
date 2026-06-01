@@ -1,16 +1,9 @@
 name: ERA5 Heatwave Robustness
 
 on:
-  pull_request:
-    branches: [master]
-    paths:
-      - "era5-heatwave-robustness/**"
-      - ".github/workflows/era5-heatwave-robustness.yml"
   push:
-    branches: [master]
-    paths:
-      - "era5-heatwave-robustness/**"
-      - ".github/workflows/era5-heatwave-robustness.yml"
+    branches:
+      - "**"
 
 jobs:
   smoke:

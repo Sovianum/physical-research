@@ -1,16 +1,9 @@
 name: TESS Detrending Recovery
 
 on:
-  pull_request:
-    branches: [master]
-    paths:
-      - "tess-detrending-recovery/**"
-      - ".github/workflows/tess-detrending-recovery.yml"
   push:
-    branches: [master]
-    paths:
-      - "tess-detrending-recovery/**"
-      - ".github/workflows/tess-detrending-recovery.yml"
+    branches:
+      - "**"
 
 jobs:
   smoke:

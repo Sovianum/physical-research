@@ -1,16 +1,9 @@
 name: Alfven Wave Benchmark
 
 on:
-  pull_request:
-    branches: [master]
-    paths:
-      - "alfven-wave-benchmark/**"
-      - ".github/workflows/alfven-wave-benchmark.yml"
   push:
-    branches: [master]
-    paths:
-      - "alfven-wave-benchmark/**"
-      - ".github/workflows/alfven-wave-benchmark.yml"
+    branches:
+      - "**"
 
 jobs:
   smoke:
