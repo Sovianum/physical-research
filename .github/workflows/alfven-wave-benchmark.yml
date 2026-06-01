@@ -1,0 +1,38 @@
+name: Alfven Wave Benchmark
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      MPLCONFIGDIR: /tmp/matplotlib
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        working-directory: alfven-wave-benchmark
+        run: uv sync --all-groups --locked
+
+      - name: Run no-op entrypoint
+        working-directory: alfven-wave-benchmark
+        run: uv run python -m alfven_wave_benchmark
+
+      - name: Import dependencies
+        working-directory: alfven-wave-benchmark
+        run: uv run python -c "import numpy, scipy, matplotlib, plasmapy"

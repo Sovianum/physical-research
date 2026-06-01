@@ -1,0 +1,31 @@
+[project]
+name = "era5-heatwave-robustness"
+version = "0.1.0"
+description = "Infrastructure skeleton for ERA5 heatwave robustness research."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "arch>=7.0.0",
+  "cdsapi>=0.7.0",
+  "dask[array]>=2024.0.0",
+  "matplotlib>=3.8.0",
+  "netcdf4>=1.6.0",
+  "numpy>=1.26.0",
+  "regionmask>=0.12.0",
+  "statsmodels>=0.14.0",
+  "xarray>=2024.1.0",
+  "xclim>=0.50.0",
+  "zarr>=2.18.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/era5_heatwave_robustness"]

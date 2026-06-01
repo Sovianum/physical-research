@@ -1,0 +1,40 @@
+name: ERA5 Heatwave Robustness
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      MPLCONFIGDIR: /tmp/matplotlib
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        working-directory: era5-heatwave-robustness
+        run: uv sync --all-groups --locked
+
+      - name: Run no-op entrypoint
+        working-directory: era5-heatwave-robustness
+        run: uv run python -m era5_heatwave_robustness
+
+      - name: Import dependencies
+        working-directory: era5-heatwave-robustness
+        run: >
+          uv run python -c
+          "import numpy, xarray, regionmask, xclim, statsmodels, arch, matplotlib, cdsapi, zarr, netCDF4; import dask.array"
