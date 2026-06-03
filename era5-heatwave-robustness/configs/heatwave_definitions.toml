@@ -1,0 +1,31 @@
+schema_version = 1
+
+[defaults]
+event_joining = "contiguous_days_only"
+comparison_operator = "strictly_greater_than"
+temperature_unit_after_preprocessing = "degree_celsius"
+primary_duration_days = 3
+sensitivity_duration_days = [5]
+
+[[percentiles]]
+id = "p95"
+label = "95th percentile"
+value = 95.0
+role = "primary"
+
+[[percentiles]]
+id = "p975"
+label = "97.5th percentile"
+value = 97.5
+role = "sensitivity"
+
+[[families]]
+id = "relative_tx_percentile"
+label = "TX calendar-day percentile"
+family = "relative_percentile"
+threshold_type = "calendar_day_percentile"
+required_daily_metrics = ["TX"]
+uses_baseline = true
+uses_percentile = true
+condition = "TX > percentile(TX, baseline, calendar_day_window)"
+status = "primary_v1"

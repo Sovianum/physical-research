@@ -1,0 +1,33 @@
+schema_version = 1
+
+[storage]
+daily_product_format = "netcdf"
+threshold_product_format = "netcdf"
+table_format = "parquet"
+manifest_format = "jsonl"
+figure_format = "png"
+report_format = "markdown"
+
+[directories]
+raw_data = "data/raw"
+interim_data = "data/interim"
+processed_data = "data/processed"
+figures = "figures"
+reports = "reports/generated"
+cache = ".cache/era5_heatwave_robustness"
+
+[files]
+raw_manifest = "data/raw/manifest.jsonl"
+config_snapshot = "data/processed/config_snapshot.json"
+annual_metrics = "data/processed/annual_metrics.parquet"
+trend_table = "data/processed/trends.parquet"
+report = "reports/generated/research_note.md"
+
+[templates]
+raw_data_file = "data/raw/era5_single_levels_europe_{year}.nc"
+raw_request_sidecar = "data/raw/era5_single_levels_europe_{year}.request.json"
+daily_product = "data/interim/daily/era5_daily_tx_tn_tg_{year}.nc"
+threshold_product = "data/interim/thresholds/{baseline_id}/{definition_family_id}_{percentile_id}.nc"
+annual_metrics_by_year = "data/processed/annual_metrics_{year_start}_{year_end}.parquet"
+trend_table_by_metric = "data/processed/trends_{metric_id}.parquet"
+figure = "figures/{figure_id}.png"

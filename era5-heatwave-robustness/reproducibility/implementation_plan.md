@@ -19,9 +19,8 @@ Primary v1 scope:
 - Primary regions: AR6 land `WCE`, `MED`, `EEU`.
 - Secondary aggregate: Europe land-only.
 - Primary daily window: UTC calendar day.
-- Primary season: MJJAS.
-- Sensitivity season: JJA.
-- Baselines: 1979-2008, 1981-2010, 1991-2020.
+- Season: MJJAS.
+- Baseline: 1979-2008.
 - Primary event duration: at least 3 consecutive days.
 - Sensitivity duration: at least 5 consecutive days.
 - Output claim style: "in ERA5 reanalysis under definition X, baseline Y, and region Z", not direct health-impact or observational-truth claims.
@@ -45,11 +44,26 @@ PR 1 decisions:
 
 ### PR 2: Config Schema And Runbook
 
-- [ ] Add committed config files for data request, regions, baselines, heatwave definitions, and pipeline paths.
-- [ ] Document all defaults in a runbook.
-- [ ] Define the design matrix explicitly: region, definition family, baseline, percentile, duration, season, and aggregation mode.
-- [ ] Define output file contracts for raw manifests, daily products, annual metrics, trend tables, figures, and report.
-- [ ] Acceptance: configs can be read by a tiny validation command, but no scientific processing is implemented yet.
+- [x] Add committed config files for data request, regions, baselines, heatwave definitions, and pipeline paths.
+- [x] Document all defaults in a runbook.
+- [x] Define the design matrix explicitly: region, definition family, baseline, percentile, duration, season, and aggregation mode.
+- [x] Define the first output file contract for raw manifests.
+- [x] Acceptance: configs can be read by a tiny validation command, but no scientific processing is implemented yet.
+
+PR 2 decisions:
+
+- Config format: TOML with `tomllib` on Python 3.11+ and conditional `tomli` support for Python 3.10.
+- Config files: `configs/data_request.toml`, `configs/regions.toml`, `configs/baselines.toml`, `configs/heatwave_definitions.toml`, `configs/paths.toml`, `configs/design_matrix.toml`, and `configs/output_contracts.toml`.
+- Runbook: `reproducibility/runbook.md`.
+- Tiny validation command: `python -m era5_heatwave_robustness validate-config`.
+- Configured baseline: `baseline_1979_2008` only.
+- Configured season: `MJJAS` only.
+- Configured definition family: `relative_tx_percentile` only.
+- Configured design slice: `relative_tx_percentile` only.
+- Configured output contract: `raw_manifest` only.
+- Default daily/interim storage: NetCDF.
+- Europe bbox: north 72.0, west -25.0, south 34.0, east 45.0.
+- Full-run raw partitioning: one ERA5 file per year.
 
 ### PR 3: CDS Download Infrastructure
 
@@ -97,7 +111,7 @@ PR 1 decisions:
 
 - [ ] Build annual metrics over the full design matrix.
 - [ ] Compute heatwave days, event count, max duration, mean intensity, peak intensity, and affected land-area fraction.
-- [ ] Support MJJAS primary and JJA sensitivity seasons.
+- [ ] Support the configured MJJAS season.
 - [ ] Output a tidy table keyed by region, definition, baseline, percentile, duration, season, aggregation mode, and year.
 - [ ] Add reduced offline smoke pipeline from synthetic daily data to annual metrics.
 - [ ] Acceptance: smoke run creates a small annual metrics table with all required columns.
@@ -108,7 +122,7 @@ PR 1 decisions:
 - [ ] Add Newey-West/HAC confidence intervals.
 - [ ] Add deterministic block bootstrap confidence intervals.
 - [ ] Add stability labels such as robust positive, robust negative, uncertain, or method-sensitive.
-- [ ] Summarize definition spread and baseline sensitivity.
+- [ ] Summarize definition spread and document the single-baseline limitation.
 - [ ] Acceptance: synthetic known-slope tests recover expected trend; flat-series tests are stable and non-crashing.
 
 ### PR 9: Figures And Robustness Matrix
@@ -117,7 +131,7 @@ PR 1 decisions:
 - [ ] Generate processing pipeline schematic.
 - [ ] Generate annual heatwave days/events panels by region.
 - [ ] Generate slope-by-definition heatmap.
-- [ ] Generate baseline sensitivity panel.
+- [ ] Generate baseline context or limitation panel.
 - [ ] Generate threshold/duration sensitivity panel.
 - [ ] Generate affected-area-fraction time series.
 - [ ] Generate uncertainty interval plot for core trends.
