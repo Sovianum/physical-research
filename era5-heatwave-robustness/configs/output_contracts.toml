@@ -1,0 +1,29 @@
+schema_version = 1
+
+[conventions]
+time_zone = "UTC"
+coordinate_order = "time_latitude_longitude"
+temperature_unit_after_preprocessing = "degree_celsius"
+missing_value_policy = "nan_for_arrays_required_fields_for_tables"
+
+[[outputs]]
+id = "raw_manifest"
+description = "Append-only manifest records for real or dry-run ERA5 requests."
+producer_command = "download"
+path_template = "data/raw/manifest.jsonl"
+format = "jsonl"
+key_fields = ["dataset", "year", "request_sha256"]
+fields = [
+  "dataset",
+  "variables",
+  "bbox",
+  "year",
+  "months",
+  "days",
+  "request_sha256",
+  "request_path",
+  "data_path",
+  "file_size_bytes",
+  "sha256",
+  "retrieved_at_utc",
+]

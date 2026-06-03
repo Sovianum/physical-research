@@ -1,0 +1,26 @@
+schema_version = 1
+
+[dimensions]
+region_ids = ["WCE", "MED", "EEU", "europe_land"]
+season_ids = ["MJJAS"]
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]
+duration_days = [3, 5]
+baseline_ids = ["baseline_1979_2008"]
+percentile_ids = ["p95", "p975"]
+definition_family_ids = ["relative_tx_percentile"]
+
+[[seasons]]
+id = "MJJAS"
+label = "May-September"
+months = [5, 6, 7, 8, 9]
+role = "primary"
+
+[[slices]]
+id = "relative_tx_percentile"
+definition_family_id = "relative_tx_percentile"
+region_ids = ["WCE", "MED", "EEU", "europe_land"]
+baseline_ids = ["baseline_1979_2008"]
+percentile_ids = ["p95", "p975"]
+duration_days = [3, 5]
+season_ids = ["MJJAS"]
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]

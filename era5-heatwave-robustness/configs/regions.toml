@@ -1,0 +1,44 @@
+schema_version = 1
+
+[source]
+primary = "regionmask.defined_regions.ar6.land"
+download_bbox_id = "europe_download_bbox"
+cache_policy = "project_cache_or_tmp_only"
+
+[weighting]
+formula = "cos(latitude) * land_fraction * region_mask"
+normalization = "sum_to_one_per_region"
+land_fraction_variable = "land_sea_mask"
+land_fraction_threshold = 0.0
+
+[[regions]]
+id = "WCE"
+label = "Western and Central Europe"
+kind = "ar6_land"
+ar6_abbreviation = "WCE"
+primary = true
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]
+
+[[regions]]
+id = "MED"
+label = "Mediterranean"
+kind = "ar6_land"
+ar6_abbreviation = "MED"
+primary = true
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]
+
+[[regions]]
+id = "EEU"
+label = "Eastern Europe"
+kind = "ar6_land"
+ar6_abbreviation = "EEU"
+primary = true
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]
+
+[[regions]]
+id = "europe_land"
+label = "Europe land-only aggregate"
+kind = "bbox_land"
+bbox_id = "europe_download_bbox"
+primary = false
+aggregation_modes = ["area_weighted_mean", "affected_land_area_fraction"]

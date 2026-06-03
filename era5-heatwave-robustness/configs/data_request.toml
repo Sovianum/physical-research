@@ -1,0 +1,36 @@
+schema_version = 1
+
+[dataset]
+name = "reanalysis-era5-single-levels"
+product_type = "reanalysis"
+source = "Copernicus Climate Data Store"
+
+[variables]
+required = ["2m_temperature", "land_sea_mask"]
+optional = ["2m_dewpoint_temperature"]
+source_temperature_units = "kelvin"
+
+[domain]
+id = "europe_download_bbox"
+bbox_order = "north_west_south_east"
+north = 72.0
+west = -25.0
+south = 34.0
+east = 45.0
+longitude_convention = "cds_request_degrees_east_or_west"
+
+[time]
+start_year = 1979
+end_year = 2025
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+days = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+[daily]
+window = "utc_calendar_day"
+
+[download]
+partitioning = "one_file_per_year"
+file_format = "netcdf"
+compression = "cds_default"
+raw_filename_template = "era5_single_levels_europe_{year}.nc"
+request_sidecar_template = "era5_single_levels_europe_{year}.request.json"

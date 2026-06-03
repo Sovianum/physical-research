@@ -1,0 +1,14 @@
+schema_version = 1
+
+[threshold_defaults]
+calendar_day_smoothing_days = 15
+leap_day_policy = "interpolate_feb29_from_feb28_mar01"
+threshold_scope = "calendar_day_within_baseline"
+
+[[baselines]]
+id = "baseline_1979_2008"
+label = "1979-2008"
+start_year = 1979
+end_year = 2008
+role = "historical_primary"
+primary = true
